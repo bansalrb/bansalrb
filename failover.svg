@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 456" width="1000" height="456" role="img" aria-label="Animated diagram: a Git push flows through CI/CD to Traffic Manager, which sends traffic to an active region and fails over to a standby region when health probes fail" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <clipPath id="frame"><rect width="1000" height="456" rx="18"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+    <rect width="1000" height="456" fill="#0b1220"/>
+
+    <text x="30" y="38" font-size="16" font-weight="600" fill="#e8eef8">How a change reaches production, and what happens when a region fails</text>
+
+    <!-- base routes -->
+    <g fill="none" stroke="#243352" stroke-width="2.5">
+      <path d="M150 200 H190"/>
+      <path d="M310 200 H370"/>
+      <path d="M520 200 C575 200 575 120 640 120"/>
+      <path d="M520 200 C575 200 575 320 640 320"/>
+    </g>
+
+    <!-- active routes (flowing dashes) -->
+    <path d="M520 200 C575 200 575 120 640 120" fill="none" stroke="#34d399" stroke-width="3" stroke-dasharray="8 8">
+      <animate attributeName="stroke-dashoffset" values="0;-32" dur="1s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="1;0;1" keyTimes="0;0.5;0.88" calcMode="discrete" dur="14s" repeatCount="indefinite"/>
+    </path>
+    <path d="M520 200 C575 200 575 320 640 320" fill="none" stroke="#34d399" stroke-width="3" stroke-dasharray="8 8" opacity="0">
+      <animate attributeName="stroke-dashoffset" values="0;-32" dur="1s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.5;0.88" calcMode="discrete" dur="14s" repeatCount="indefinite"/>
+    </path>
+
+    <!-- pipeline nodes -->
+    <g>
+      <rect x="30" y="168" width="120" height="64" rx="12" fill="#121a2b" stroke="#243352"/>
+      <text x="90" y="196" text-anchor="middle" font-size="16" font-weight="600" fill="#e8eef8">Git push</text>
+      <text x="90" y="216" text-anchor="middle" font-size="12" fill="#9fb3d1">pull request, review</text>
+
+      <rect x="190" y="168" width="120" height="64" rx="12" fill="#121a2b" stroke="#243352"/>
+      <text x="250" y="196" text-anchor="middle" font-size="16" font-weight="600" fill="#e8eef8">CI/CD</text>
+      <text x="250" y="216" text-anchor="middle" font-size="12" fill="#9fb3d1">build, scan, tag</text>
+
+      <rect x="370" y="160" width="150" height="80" rx="12" fill="#121a2b" stroke="#3b9eff" stroke-width="1.5"/>
+      <text x="445" y="194" text-anchor="middle" font-size="16" font-weight="600" fill="#e8eef8">Traffic Manager</text>
+      <text x="445" y="216" text-anchor="middle" font-size="12" fill="#9fb3d1">health probes</text>
+      <circle cx="445" cy="160" r="0" fill="none" stroke="#3b9eff" stroke-width="2">
+        <animate attributeName="r" values="6;26" dur="2.4s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.7;0" dur="2.4s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+
+    <!-- packets on the pipeline -->
+    <circle r="4.5" fill="#3b9eff"><animateMotion dur="1.6s" repeatCount="indefinite" path="M150 200 H190"/></circle>
+    <circle r="4.5" fill="#3b9eff"><animateMotion dur="1.6s" begin="0.8s" repeatCount="indefinite" path="M310 200 H370"/></circle>
+    <!-- packets to the active region -->
+    <circle r="4.5" fill="#34d399">
+      <animateMotion dur="1.5s" repeatCount="indefinite" path="M520 200 C575 200 575 120 640 120"/>
+      <animate attributeName="opacity" values="1;0;1" keyTimes="0;0.5;0.88" calcMode="discrete" dur="14s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="4.5" fill="#34d399" opacity="0">
+      <animateMotion dur="1.5s" repeatCount="indefinite" path="M520 200 C575 200 575 320 640 320"/>
+      <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.5;0.88" calcMode="discrete" dur="14s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Region A -->
+    <rect x="640" y="50" width="330" height="140" rx="14" fill="#121a2b" stroke="#34d399" stroke-width="2">
+      <animate attributeName="stroke" values="#34d399;#f87171;#34d399" keyTimes="0;0.5;0.88" calcMode="discrete" dur="14s" repeatCount="indefinite"/>
+    </rect>
+    <text x="662" y="86" font-size="18" font-weight="700" fill="#e8eef8">Region A</text>
+    <rect x="862" y="66" width="86" height="26" rx="13" fill="#0f3d2e" stroke="#34d399">
+      <animate attributeName="fill" values="#0f3d2e;#4a1f24;#0f3d2e" keyTimes="0;0.5;0.88" calcMode="discrete" dur="14s" repeatCount="indefinite"/>
+      <animate attributeName="stroke" values="#34d399;#f87171;#34d399" keyTimes="0;0.5;0.88" calcMode="discrete" dur="14s" repeatCount="indefinite"/>
+    </rect>
+    <text x="905" y="84" text-anchor="middle" font-size="13" font-weight="600" fill="#34d399">Active
+      <animate attributeName="opacity" values="1;0;1" keyTimes="0;0.5;0.88" calcMode="discrete" dur="14s" repeatCount="indefinite"/>
+    </text>
+    <text x="905" y="84" text-anchor="middle" font-size="13" font-weight="600" fill="#f87171" opacity="0">Down
+      <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.5;0.88" calcMode="discrete" dur="14s" repeatCount="indefinite"/>
+    </text>
+    <g font-size="14" fill="#9fb3d1">
+      <text x="662" y="122">AKS cluster</text>
+      <text x="662" y="146">Databricks workspace</text>
+      <text x="662" y="170">App Gateway and Key Vault</text>
+    </g>
+
+    <!-- Region B -->
+    <rect x="640" y="250" width="330" height="140" rx="14" fill="#121a2b" stroke="#fbbf24" stroke-width="2" stroke-dasharray="7 5">
+      <animate attributeName="stroke" values="#fbbf24;#34d399;#fbbf24" keyTimes="0;0.5;0.88" calcMode="discrete" dur="14s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-dasharray" values="7 5;none;7 5" keyTimes="0;0.5;0.88" calcMode="discrete" dur="14s" repeatCount="indefinite"/>
+    </rect>
+    <text x="662" y="286" font-size="18" font-weight="700" fill="#e8eef8">Region B</text>
+    <rect x="862" y="266" width="86" height="26" rx="13" fill="#2f2a12" stroke="#fbbf24">
+      <animate attributeName="fill" values="#2f2a12;#0f3d2e;#2f2a12" keyTimes="0;0.5;0.88" calcMode="discrete" dur="14s" repeatCount="indefinite"/>
+      <animate attributeName="stroke" values="#fbbf24;#34d399;#fbbf24" keyTimes="0;0.5;0.88" calcMode="discrete" dur="14s" repeatCount="indefinite"/>
+    </rect>
+    <text x="905" y="284" text-anchor="middle" font-size="13" font-weight="600" fill="#fbbf24">Standby
+      <animate attributeName="opacity" values="1;0;1" keyTimes="0;0.5;0.88" calcMode="discrete" dur="14s" repeatCount="indefinite"/>
+    </text>
+    <text x="905" y="284" text-anchor="middle" font-size="13" font-weight="600" fill="#34d399" opacity="0">Active
+      <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.5;0.88" calcMode="discrete" dur="14s" repeatCount="indefinite"/>
+    </text>
+    <g font-size="14" fill="#9fb3d1">
+      <text x="662" y="322">AKS cluster</text>
+      <text x="662" y="346">Databricks workspace</text>
+      <text x="662" y="370">App Gateway and Key Vault</text>
+    </g>
+
+    <!-- narration -->
+    <g>
+      <circle cx="46" cy="318" r="6" fill="#34d399">
+        <animate attributeName="fill" values="#34d399;#f87171;#34d399" keyTimes="0;0.5;0.88" calcMode="discrete" dur="14s" repeatCount="indefinite"/>
+        <animate attributeName="r" values="5;8;5" dur="1.6s" repeatCount="indefinite"/>
+      </circle>
+      <text x="66" y="324" font-size="16" fill="#e8eef8">Probes are healthy. All traffic goes to Region A.
+        <animate attributeName="opacity" values="1;0;1" keyTimes="0;0.5;0.88" calcMode="discrete" dur="14s" repeatCount="indefinite"/>
+      </text>
+      <text x="66" y="324" font-size="16" fill="#e8eef8" opacity="0">Region A probe fails. Traffic shifts to Region B.
+        <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.5;0.88" calcMode="discrete" dur="14s" repeatCount="indefinite"/>
+      </text>
+      <text x="66" y="348" font-size="13" fill="#9fb3d1">The pipeline deploys the same build artifact to both regions.</text>
+    </g>
+
+    <!-- observability -->
+    <rect x="30" y="414" width="940" height="30" rx="10" fill="#121a2b" stroke="#243352"/>
+    <text x="50" y="434" font-size="13" fill="#9fb3d1">Prometheus, Grafana and Azure Monitor watch both regions</text>
+    <path d="M700 429 H760 L772 417 L786 441 L798 423 L806 431 H950" fill="none" stroke="#1b2a47" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M700 429 H760 L772 417 L786 441 L798 423 L806 431 H950" fill="none" stroke="#3b9eff" stroke-width="2" stroke-linejoin="round" pathLength="300" stroke-dasharray="70 230">
+      <animate attributeName="stroke-dashoffset" values="70;-230" dur="2.8s" repeatCount="indefinite"/>
+    </path>
+  </g>
+  <rect x="0.5" y="0.5" width="999" height="455" rx="17.5" fill="none" stroke="#1e2a44"/>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpmNDVmZmNlNC1jMzY5LTRjNWQtYTg0YS01NjExNGZlZDgzYjEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaFTF7rQrXFNih/0WGw62VdsAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpmNjQ3OThjYS02ZWJlLTQ4MTQtOWVhOS1iNGRjMzBkZWU2ZTdscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNon0VGO+fArHzpZtlriM5jKQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggs85FIk8GRYt1FpYx4kLtwKtoX3cebnj5Wbm9buYgvPKkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaAEZWWyC881mVe7VvVk8VCMAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIA1x4Oyu/xYqqNzEplmZ9IF66k3Z5j8HFafWiJozfs66ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSLMZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmY0NWZmY2U0LWMzNjktNGM1ZC1hODRhLTU2MTE0ZmVkODNiMS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmUwMWRjZDg5LWIyMGEtNGQ3ZC05MjA1LTAxNTRjMTJkZDBkN3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCzzkUiTwZFi3UWljHiQu3Aq2hfdx5uePlZub1u5iC88qJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggSlVh7d/vBeH7Dw1YNwdYjL0jwJLPK99LOxRuxlwk2OaiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggt5dyX7R6Q7MXGCG65LPPnIaOFyVcO1wsWF/Ftm2txql0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQOhGFYBY0RHAnrTT/GzUFHeEl+j8Z0MMY7J9MGna74c58L88dpFDxNGyuuQIfefUO2yFtwjBCgVuR1bULD3eNLI=</c2pa:manifest></metadata></svg>
